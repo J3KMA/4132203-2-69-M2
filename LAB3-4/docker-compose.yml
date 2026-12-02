@@ -1,8 +1,11 @@
 services:
   web:
-    image: php:8.4.28RC1-zts-alpine3.23
+    build: .
+    image: php:8.4-apache
     ports:
       - "8000:80"
+    volumes:
+      - ./src:/var/www/html
     depends_on:
       - db
   
